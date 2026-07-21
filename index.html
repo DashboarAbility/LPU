@@ -1,0 +1,3299 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LPU Ability</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif}
+body{background:#000;color:#fff}
+.header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:20px;border-bottom:1px solid #222}
+.logo-space img{height:70px;width:auto}
+.kpis{display:flex;gap:15px;flex-wrap:wrap}
+.card{background:#111;border:1px solid #333;border-radius:12px;padding:15px 20px;min-width:180px}
+.controls{padding:20px;display:flex;gap:10px;flex-wrap:wrap}
+input,button{background:#111;color:#fff;border:1px solid #333;padding:10px;border-radius:8px}
+.table-wrap{padding:0 20px 20px;overflow:auto}
+table{width:100%;min-width:1200px;border-collapse:collapse}
+th{position:sticky;top:0;background:#111;z-index:10}
+th,td{padding:10px;border-bottom:1px solid #222;text-align:left}
+tbody tr:nth-child(odd){background:#0d0d0d} tbody tr:nth-child(even){background:#171717}
+.total{color:#00d26a;font-weight:bold}
+@media(max-width:768px){
+table,thead,tbody,tr,td,th{display:block}
+thead{display:none}
+table{min-width:100%}
+tr{background:#111!important;border:1px solid #333;border-radius:12px;margin-bottom:12px;padding:10px}
+td{display:flex;justify-content:space-between;border:none}
+td:before{content:attr(data-label);font-weight:bold;color:#aaa;margin-right:10px}
+.logo-space img{height:55px}
+}
+</style></head><body>
+<div class="header">
+<div class="logo-space"><img src="img/ability-logo.png" alt="Ability"></div>
+<div class="kpis">
+<div class="card">Itens<br><strong id="itens"></strong></div>
+<div class="card">Filtrados<br><strong id="filtrados"></strong></div>
+<div class="card">Total Geral<br><strong id="totalgeral"></strong></div>
+</div></div>
+<div class="controls">
+<input id="busca" placeholder="Pesquisar código, descrição, unidade..." style="min-width:300px">
+<button onclick="exportarCSV()">Exportar CSV</button>
+</div>
+<div class="table-wrap">
+<table id="tbl"><thead><tr><th>CÓDIGO</th><th>DENOMINAÇÃO DA UNIDADE</th><th>UNID</th><th>PONTOS</th><th>VALOR UNITÁRIO</th><th>QTD</th><th>VALOR TOTAL ITEM</th></tr></thead><tbody>
+<tr>
+<td data-label="CÓDIGO">109.07.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Abertura e fechamento de proteção antifurto e anti-vandalismo de chapa de aço quando fixado por solda</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">11.96</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1575.49"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Alinhamento de Enlace Rádio (por enlace)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.76</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="627.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.10.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Aluguel de motoniveladora com operador e combustivel </td>
+<td data-label="UNID">h</td>
+<td data-label="PONTOS">2.22</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="292.44"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.10.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Aluguel de retro escavadeira com opeador e combustível </td>
+<td data-label="UNID">h</td>
+<td data-label="PONTOS">1.32</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="173.88"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Análise de projetos de Rádio</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.7</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="223.94"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.10.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Aterro compactado </td>
+<td data-label="UNID">m³</td>
+<td data-label="PONTOS">0.21</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="27.66"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Cálculo teórico de radiação por antena</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.5</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="65.86"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.038</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">CANCELADO</td>
+<td data-label="UNID"></td>
+<td data-label="PONTOS"></td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="0.00"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Configuração de Equipamento Rádio (por enlace)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.76</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="627.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.043</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Configuração e Alinhamento de Equipamento MUX/DWDM/Modem óptico</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">15.27</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2011.52"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">Serv fora LPU</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Contratação de caminhão MUNK</td>
+<td data-label="UNID"></td>
+<td data-label="PONTOS"></td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5000.00"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.10.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Demolição de concreto armado </td>
+<td data-label="UNID">m³</td>
+<td data-label="PONTOS">0.9166666666666666</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="120.75"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação cabo de RF </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.17</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="22.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de abafador de ruído ou máquina de ar condicionado </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">14.85</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1956.19"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de antena de RF</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">13.89</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1829.73"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.031</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Antena Parabólica de 0,3 m a  1,2 m de diâmetro</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.96</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="521.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.032</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Antena Parabólica de 1,8 m a 3,4 m de diâmetro</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">11.89</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1566.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Banco de Baterias  (No Breaks até 250Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">12.56</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1654.53"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Banco de Baterias (Estacionária 2V de 1251 Ah até 2500 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.93</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="781.16"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Banco de Baterias (Estacionária 2V de 251 Ah até 750 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.53</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="728.47"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Banco de Baterias (Estacionária 2V de 751 Ah até 1250 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.52</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="727.15"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Banco de Baterias (No Breaks de 251Ah até 750Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">14.57</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1919.31"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.036</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Cabo de FI/Guia de onda -  por metro</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="25.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de eletroduto, calha ou esteira</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.18</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="23.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.044</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Equipamento MUX/DWDM/Modem óptico</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">18.34</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2415.93"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Equipamento Rádio completo (por site)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.76</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="627.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.078</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de FCC compacta (tipo plug-in)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="790.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.050</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Gabinetes/Bastidores/Armários com içamento/ MUX FIN/ELI´s/ELU´s/DLU´s</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">45.39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5979.22"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.046</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Gabinetes/Bastidores/Armários com içamento/MSAN/miniDSLAM/G-PON /Xdsl</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">34.21</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4506.48"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.051</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Gabinetes/Bastidores/Armários sem içamento/ MUX FIN/ELI´s/ELU´s/DLU´s</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">38.39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5057.11"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.047</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Gabinetes/Bastidores/Armários sem içamento/MSAN/miniDSLAM/G-PON /Xdsl</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">32.88</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4331.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de No-Break (UPS) ou Inversor (no-break até 50 KVA e Inversor até 20 KVA)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">15.41</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2029.96"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.039</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de Pressurizador de Guia de Onda</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.96</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="521.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de proteção antifurto e anti-vandalismo de grade/gradil de ferro, chapa de aço, barra ou cantoneira de aço</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">6.36</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="837.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de sistema retificador (SR) (até 180 A)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="790.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de sistema retificador (SR) (até 600 A)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">16.23</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2137.98"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.064</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação de unidade de TX/CX/RF</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.91</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="515.06"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desinstalação ERB GSM/WCDMA/LTE</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">29.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3828.07"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.057</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desmontagem / adaptação de Distribuidor Geral</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="783.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desmontagem de Poste de Concreto, incluindo acessórios (balizamento, pára-raios, aterramento, suportes de antenas, etc.), plataformas, sistemas irradiantes, ART e esteiramento horizontal e vertical.</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">3.3675000000000006</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="443.60"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desmontagem de Poste Metálico, incluindo acessórios (balizamento, pára-raios, aterramento, suportes de antenas, etc.), plataformas, sistemas irradiantes, ART e esteiramento horizontal e vertical.</td>
+<td data-label="UNID">Kg</td>
+<td data-label="PONTOS">0.019999999999999997</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2.63"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desmontagem de Torre Metálica, incluindo acessórios (balizamento, pára-raios, aterramento, suportes de antenas, etc.), plataformas, sistemas irradiantes, ART e esteiramento horizontal e vertical.</td>
+<td data-label="UNID">Kg</td>
+<td data-label="PONTOS">0.0175</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2.31"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Desmontagem e Remoção suporte de antenas e feeders</td>
+<td data-label="UNID">unid.</td>
+<td data-label="PONTOS">2.0933333333333333</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="275.75"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Emissão de Laudo de Avaliação da Qualidade do Ar Interior</td>
+<td data-label="UNID">atividade/site</td>
+<td data-label="PONTOS">30.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4024.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Emissão de Laudo de Avaliação de Ruídos</td>
+<td data-label="UNID">atividade/site</td>
+<td data-label="PONTOS">30.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4024.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Emissão de Laudo de Estanqueidade de Tanques de Combustíveis</td>
+<td data-label="UNID">atividade/site</td>
+<td data-label="PONTOS">21.96</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2892.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Enchimento de caixa de passagem com concreto e lacração das tampas </td>
+<td data-label="UNID">m3</td>
+<td data-label="PONTOS">2.49</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="328.01"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.10.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Escavação em solo não rochoso de 2 a 4 metros de profundidade </td>
+<td data-label="UNID">m³</td>
+<td data-label="PONTOS">0.7174999999999999</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="94.52"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.055</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Execução de jumpers no DIO/DGO – Cordão Óptico Monofibra</td>
+<td data-label="UNID">par</td>
+<td data-label="PONTOS">1.49</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="196.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento de materiais e serviços para recuperação de container (estrutura interna/externa) </td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">7.8</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1027.49"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento de materiais e serviços para recuperação de piso do container </td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">6.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="795.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento de serviços de serralheria </td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">5.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="731.10"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e assentamento de telas de arame galvanizado para alambrados sem estrutura</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">1.41</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="185.74"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e execução de serviços de confecção de base de concreto com ferragem para gabinetes/elemento remoto</td>
+<td data-label="UNID">m3</td>
+<td data-label="PONTOS">23</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3029.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e execução de serviços de contrapiso em cimento rústico ou queimado</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">2.35</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="309.57"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e execução de serviços para alvenaria de parede ou muro com reboco</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">3.1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="408.36"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 100m – LC/LC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.67</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="878.64"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 100m – LC/ODC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.5</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1119.70"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 30m – LC/LC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.27</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="430.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 30m – LC/ODC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.74</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="492.67"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 50m – LC/LC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.99</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="525.60"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 50m – LC/ODC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">7.45</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="981.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 70m – LC/LC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.09</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="670.51"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação cabo óptico (rabicho) de 70m – LC/ODC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">9.37</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1234.31"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de abafador de ruído para condensador remoto até 5 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">78.91</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10394.81"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de abafador de ruído para condensador remoto de 20 a 30 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">95.67</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="12602.61"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de abafador de ruído para condensador remoto de 7,5 a 15 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">80.57</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10613.49"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de abafador de ruído para máquina wall monthed ou self a ar com condensador acoplado até 5 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">53.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7006.72"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de abafador de ruído para máquina wall monthed ou self a ar com condensador acoplado de 20 a 30 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">85.72</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="11291.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de abafador de ruído para máquina wall monthed ou self a ar com condensador acoplado de 7,5 a 15 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">71.45</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="9412.11"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de blindagem nas laterais frontais do gabinete 2106 (BBC - Lado dobradiça e lado fechadura), com chapa galvanizada min 4,75MM , com material de fixação em aço inox e compartimento para cadeado tipo click.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">15.2</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2002.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de blindagem nas laterais frontais do gabinete 2106 (GAB - Lado dobradiça e lado fechadura), com chapa galvanizada min 4,75MM,  com material de fixação em aço inox e compartimento para cadeado tipo click.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">20.1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2647.77"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo coaxial RGC-213</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="25.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.041</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio tríplex/quadruplex de 10mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.23</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="30.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.042</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio tríplex/quadruplex de 16mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.27</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="35.57"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.043</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio tríplex/quadruplex de 25mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.33</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="43.47"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.044</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio tríplex/quadruplex de 35mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="51.37"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.045</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio tríplex/quadruplex de 50mm2</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.56</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="73.77"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.079</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio unipolar de 16mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.25</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="32.93"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.080</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio unipolar de 25mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.3</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="39.52"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.081</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio unipolar de 35mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.35</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="46.11"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.082</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de alumínio unipolar de 50mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.5</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="65.86"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 1,5mm2 a 2,5mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.11</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="14.49"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.030</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 10mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.21</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="27.66"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.037</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 120mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">1.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="156.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.038</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 150mm2- isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">1.44</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="189.69"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.031</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 16mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.27</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="35.57"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.039</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 185mm2- isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">1.79</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="235.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.040</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 240mm2- isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">2.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="284.54"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.032</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 25mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.36</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="47.42"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.033</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 35mm2- isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.51</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="67.18"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.028</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 4mm2  - isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.15</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="19.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.034</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 50mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.66</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="86.94"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.029</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 6mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="21.08"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.035</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 70mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.86</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="113.29"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.036</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre de 95mm2 – isolação 750V</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">1.01</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="133.05"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre nú 35mm2 com conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.26</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="34.25"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre nú 35mm2 sem conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.33</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="43.47"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre nú 50mm2 com conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.43</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="56.64"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de cobre nú 50mm2 sem conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.48</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="63.23"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.035</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de Cabo de FI/Guia de onda – por metro</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">1.62</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="213.40"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de RF  ½”</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.38</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="50.06"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de RF  1 5/8”</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.86</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="113.29"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de RF  5/8”</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.66</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="86.94"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo de RF  7/8”</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.46</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="60.60"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.046</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo PP bipolar de 1,5mm2 até 2,5mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.15</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="19.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.048</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo PP bipolar de 10mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="25.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.047</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo PP bipolar de 4mm2 até 6mm2</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="21.08"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.049</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo PP tripolar de 1,5mm2 até 2,5mm2 </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.17</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="22.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.051</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo PP tripolar de 10mm2</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.3</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="39.52"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.050</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cabo PP tripolar de 4mm2 até 6mm2</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.25</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="32.93"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de captor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.94</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="123.83"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de chapa de aço galvanizado, barra ou cantoneira de aço galvanizado para proteção anti furto e anti vandalismo</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">12.81</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1687.46"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0.24"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.075</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de chave seccionadora/reversora de 120A a 180A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">9.21</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1213.23"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.076</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de chave seccionadora/reversora de 200A a 260A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">14.89</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1961.46"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.074</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de chave seccionadora/reversora de 63A a 100A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.23</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="688.95"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cobertura para container, gabinetes e elemento remoto, contendo telhas ecológicas ou folhas metálicas, fixadas em perfis de madeira ou metal</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">4.83</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="636.26"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.033</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor hermético 2,5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">35.45</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4669.83"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.032</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor hermético 2TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">33.45</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4406.37"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.034</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor hermético 3TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">37.63</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4957.00"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.035</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor hermético 5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">46.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6132.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.036</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor hermético 7,5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">64.53</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8500.54"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.043</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor para ar condicionado de janela/plit de 12.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">7.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="994.56"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.044</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor para ar condicionado de janela/plit de 21.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.2</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1080.19"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.045</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor para ar condicionado de janela/plit de 30.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">13.95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1837.63"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.039</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor scroll 10TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">186.17</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="24524.17"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.037</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor scroll 5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">70.75</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="9319.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.038</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor scroll 7,5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">100.98</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="13302.10"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.042</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor semi hermético 10TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">159.2</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="20971.42"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.040</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor semi hermético 5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">118.91</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="15664.01"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.041</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de compressor semi hermético 7,5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">128.61</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="16941.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo janela de 12.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">38.57</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5080.83"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo janela de 21.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">52.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6922.41"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo janela de 30.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">78.18</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10298.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo split de 12.000BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">46.61</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6139.94"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo split de 24.000BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">65.78</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8665.20"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo split de 30.000BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">87.94</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="11584.34"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de condicionador de ar tipo split de 36.000BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">110.11</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="14504.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.054</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de controlador eletrônico de velocidade – 24VCC / 48VCC ou 110VCA/220VCA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">13.67</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1800.75"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.061</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de controladora de 24Vcc/ -48Vcc para 8 FANs HEXBITS</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="790.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha ¼” com conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.15</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="19.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha ¼” sem conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="21.08"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha 3/8” com conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.2</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="26.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha 3/8” sem conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.21</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="27.66"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha 5/16” com conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="25.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha 5/16” sem conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="21.08"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha 5/32” com conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="15.81"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.05.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de cordoalha 5/32” sem conector de fixação/emenda</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="15.81"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.057</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético bipolar 32A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.03</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="135.68"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.058</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético bipolar 63A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.63</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="214.72"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.056</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético bipolar 6A até 20A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.24</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="163.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.059</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético bipolar 80A até 120A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.65</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="480.81"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.063</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético tripolar 140A até 180A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">7.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="930.01"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.064</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético tripolar 240A até 260A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">14.51</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1911.40"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.062</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético tripolar 80A até 120A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.86</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="640.21"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.060</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético tripolar de 32A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">2.05</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="270.05"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.061</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético tripolar de 63A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">2.96</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="389.92"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.052</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético unipolar 6A até 16A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.56</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="73.77"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.053</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético unipolar de 20A até 32A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.66</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="86.94"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.054</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético unipolar de 33A até 63A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.92</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="121.19"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.055</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de disjuntor termomagnético unipolar de 64A até 100A</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="131.73"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de eletrocalha e esteira 100mm</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.62</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="81.67"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de eletrocalha e esteira 200mm</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.88</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="115.92"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de eletroduto 1&quot;</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.51</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="67.18"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de eletroduto 1.1/2&quot;</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.61</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="80.36"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de eletroduto 3/4&quot;</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.37</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="48.74"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de encapsulamento de esteiramento de cabos com chapa galvanizada de 1,5mm para proteção anti furto</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">7.21</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="949.77"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de estante para baterias</td>
+<td data-label="UNID">m3</td>
+<td data-label="PONTOS">7.82</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1030.13"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de extintor de incêndio portátil de 02kg com suporte</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.86</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="640.21"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de extintor de incêndio portátil de 04kg com suporte</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.26</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="692.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de extintor de incêndio portátil de 06kg com suporte</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="815.41"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.060</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de FAN axial de 24Vcc/ -48Vcc  Dim. 172x150x50,8mm CFM300</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.70995</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="488.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.059</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de FAN radial  de 24Vcc/ -48Vcc Dim. ø175 x 69mm CFM410</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.17375</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="549.81"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechadura bluetooth indoor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">26</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3424.98"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechadura bluetooth outdoor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">29</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3820.17"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechadura simples </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.63</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="741.64"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento das baterias com chapa de aço galvanizado com espessura de 4,75mm, fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete 2106 da rede móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">10.25</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1350.23"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento das baterias com chapa de aço galvanizado com espessura de 4,75mm, fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para o compartimento de 24 vcc do  gabinete 2106 com bbc da rede móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">9.54</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1256.70"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento das baterias com chapa de aço galvanizado com espessura de 4,75mm, fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para o compartimento de 48 vcc do gabinete 2106 com bbc da rede móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1069.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento das baterias com chapa de aço galvanizado com espessura de 4,75mm, fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para o compartimento lateral do gabinete de serviços da rede móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1069.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento das baterias com chapa de aço galvanizado com espessura de 4,75mm, fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para o compartimento inferior do gabinete de serviços da rede móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1069.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento inferior das baterias com chapa de aço galvanizado com espessura de 4,75mm, soldado no bastidor ou fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete da rede móvel - apm30.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">21.96</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2892.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento inferior das baterias com chapa de aço galvanizado com espessura de 4,75mm, soldado no bastidor ou fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete da rede móvel - 3012.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">22.19</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2923.09"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento inferior das baterias com chapa de aço galvanizado com espessura de 6mm x 200mm, soldado no bastidor ou fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete da rede móvel - apm30.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">23.98</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3158.89"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento superior das baterias com chapa de aço galvanizado com espessura de 4,75mm, soldado no bastidor ou fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete da rede móvel - apm30.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">21.91</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2886.20"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento superior das baterias com chapa de aço galvanizado com espessura de 4,75mm, soldado no bastidor ou fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete da rede móvel - 3012.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">21.99</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2896.74"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de fechamento frontal do compartimento superior das baterias com chapa de aço galvanizado com espessura de 6mm x 200mm, soldado no bastidor ou fixada com parafusos cabeça de lentilha, soldado ou codificado, e porca de ruptura nas quatro extremidades, para gabinete da rede móvel - apm30.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">23.45</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3089.07"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.058</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de filtro GORE Dissipação 1300 W</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">22.2834</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2935.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.057</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de filtro GORE Dissipação 2200 W</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">22.2834</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2935.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.055</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de filtro GORE Dissipação 2200 W (Armário GLOBAL)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">22.2834</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2935.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.056</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de filtro GORE Dissipação 700 W</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">11.400599999999999</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1501.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de grade ou gradil de ferro para antifurto e anti-vandalismo com cobertura</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">10.94</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1441.13"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de grade ou gradil de ferro para antifurto e anti-vandalismo sem cobertura</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">8.35</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1099.95"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de lastro de brita </td>
+<td data-label="UNID">m3</td>
+<td data-label="PONTOS">2.11</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="277.95"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.052</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor atuador p/ damper – 24VCC/48VCC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">9.2</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1211.92"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.053</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor de corrente contínua até 3CV de 24VCC / 48VCC</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">10.47</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1379.21"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.049</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor evaporador ou condensador para ar condicionado de janela/plit até 12.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">7.29</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="960.31"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.050</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">a</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1059.11"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.051</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor evaporador ou condensador para ar condicionado de janela/plit de 30.000 BTU</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8.26</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1088.09"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.048</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor evaporador ou condensador para condicionador de ar 10TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">18.22</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2400.12"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.047</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor evaporador ou condensador para condicionador de ar 7,5TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">12.02</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1583.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.046</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de motor evaporador ou condensador para condicionador de ar até 5TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">9.99</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1315.98"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de mourões de concreto </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.76</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="231.84"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de porta cadeado </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.51</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="198.91"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de portão em chapa de ferro tipo bico de diamante</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">9.17</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1207.96"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de poste de até 10m</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">30.82</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4059.92"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção anti-furto para banco de baterias, tipo cofre redex, confeccionado em chapa de aço carbono de 4,75mm em pintura epoxi, parafusos com segredo padrão da operadora e chave correspondente para abertura do sistema, para utilização em elementos remotos e gabinetes</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">56.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7397.96"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção anti-furto para banco de baterias, tipo cofre, para até 4 elementos de ate 250Ah, confeccionado em chapa de aço carbono de 4,75mm, em pintura epoxi, fixada com parafusos cabeça de lentilha, soldado ou codificado, para utilização em elementos remotos, gabinetes e container/predio.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">33.92</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4468.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção anti-furto para banco de baterias, tipo cofre, para até 4 elementos de ate 250Ah, confeccionado em chapa de aço carbono de 4,75mm, fixada com parafusos cabeça de lentilha, soldado ou codificado, para utilização em elementos remotos, gabinetes e container/predio.</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">26.32</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3467.13"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção para estante de baterias com barras de aço carbono 4,75mm x 50mm, galvanizadas, soldadas na propria estante, com pintura na cor cinza, contemplando também a fixação da estante no piso e/ou parede (estante para 02 elementos de 180 a 250 a/h)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.07</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="404.41"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção para estante de baterias com barras de aço carbono 4,75mm x 50mm, galvanizadas, soldadas na propria estante, com pintura na cor cinza, contemplando também a fixação da estante no piso e/ou parede (estante para 04 elementos de 180 a 250 a/h)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="578.29"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção para estante de baterias com barras de aço carbono 4,75mm x 50mm, galvanizadas, soldadas na propria estante, com pintura na cor cinza, contemplando também a fixação da estante no piso e/ou parede (estante para 08 elementos de 180 a 250 a/h)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">7.1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="935.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção para estante de baterias com barras de aço carbono 4,75mm x 50mm, galvanizadas, soldadas na propria estante, com pintura na cor cinza, contemplando também a fixação da estante no piso e/ou parede (estante para 12 elementos de 180 a 250 a/h)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">11.74</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1546.51"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.07.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de proteção para estante de baterias com barras de aço carbono 4,75mm x 50mm, galvanizadas, soldadas na propria estante, com pintura na cor cinza, contemplando também a fixação da estante no piso e/ou parede (estante para 16 elementos de 180 a 250 a/h)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">14.52</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1912.72"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.072</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de protetor de surto de 1Ka até 20Ka </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.79</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="235.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.073</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de protetor de surto de 21Ka até 60Ka </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.4</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="447.88"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de suporte metálico e concertina sobre muros e portões</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">1.91</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="251.60"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.069</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência 100Kva até 115Kva</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">160</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="21076.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.070</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência 150Kva</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">190</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="25028.70"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.071</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência 225Kva até 250Kva</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">240</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="31615.20"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.067</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência 45Kva até 50Kva</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">115</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="15148.95"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.068</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência 75Kva</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">130</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="17124.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.065</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência de 15Kva </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">80</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10538.40"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.066</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de transformador de potência de 30Kva</td>
+<td data-label="UNID"></td>
+<td data-label="PONTOS">95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="12514.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e instalação de trinco com cadeado comum e corrente soldada no portão</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.11</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="804.87"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e serviços de impermeabilização com aplicação de manta aluminizada</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">1.97</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="259.51"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.041</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e serviços de troca de Radome de Antena parabólica acima de 1,3m de diâmetro com içamento</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">31.1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4096.80"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.040</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e serviços de troca de Radome de Antena parabólica de 0,3m a 1,2m de diâmetro com içamento</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">22.9</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3016.62"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e substituição de telhas</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">1.53</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="201.55"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e substituição de trechos de tubulação de escapamento de geradores, com material galvanizado a fogo (tubulação de 10 a 12 polegadas) </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2107.68"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e substituição de trechos de tubulação de escapamento de geradores, com material galvanizado a fogo (tubulação de 2 a 3 polegadas) </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">8.81</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1160.54"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e substituição de trechos de tubulação de escapamento de geradores, com material galvanizado a fogo (tubulação de 4 a 5 polegadas) </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">11.37</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1497.77"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Fornecimento e substituição de trechos de tubulação de escapamento de geradores, com material galvanizado a fogo (tubulação de 6 a 8 polegadas) </td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">13.57</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1787.58"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.029</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Antena Parabólica de 0,3 m a  1,2 m de diâmetro</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.61</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="739.01"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.030</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Antena Parabólica de 1,8 m a 3,4 m de diâmetro</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">15.24</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2007.57"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.058</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de bastidor distribuidor intermediário DID, DIV e distribuidor geral DG</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.99</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="920.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de equipamento de ar condicionado de janela (ACJ) até 30.000BTU - Com obra civil e instalação elétrica </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5137.47"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de equipamento de ar condicionado de janela (ACJ) até 30.000BTU - Sem obra civil e instalação elétrica </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">7.5</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="987.97"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Equipamento Rádio com módulo indoor (por site)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">13.44</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1770.45"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Equipamento Rádio com módulo outdoor (por site)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">15.81</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2082.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.052</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Gabinetes/Bastidores/Armários com içamento/ MUX FIN/ELI´s/ELU´s/DLU´s</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">67.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8898.36"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.048</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Gabinetes/Bastidores/Armários com içamento/MSAN/miniDSLAM/G-PON /Xdsl</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">67.55</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8898.36"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.053</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Gabinetes/Bastidores/Armários sem içamento/ MUX FIN/ELI´s/ELU´s/DLU´s</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">46.75</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6158.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.049</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Gabinetes/Bastidores/Armários sem içamento/MSAN/miniDSLAM/G-PON /Xdsl</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">59.45</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7831.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.059</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de gaveta, bandeja ou módulo para DIO/DGO qualquer tipo / fabricante ou modelo</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="783.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.038</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de Pressurizador de Guia de Onda</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="783.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.060</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de régua distribuidor intermediário Digital – DID</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.65</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="217.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.065</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação de unidade de TX/CX/RF</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.91</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="515.06"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.042</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação do Equipamento MUX/DWDM/Modem óptico</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">23.73</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3125.95"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Instalação ERB GSM/WCDMA/LTE </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">33.16</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4368.17"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Lança 90 M</td>
+<td data-label="UNID">h</td>
+<td data-label="PONTOS">9.13</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1202.69"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Levantamento de antena e rádio para relatório de conformidade</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.4</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="52.69"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Levantamento de Estação de Comutação</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="578.29"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Levantamento de estação de transmissão resolução 303</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.02</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="661.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Licença de funcionamento de Estação</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="131.73"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Pintura de tubulação de escapamento, contemplando lixamento, fundo e tinta para alta temperatura, nos trechos internos e externos (horizontal/vertical) às salas. </td>
+<td data-label="UNID">M</td>
+<td data-label="PONTOS">7.28</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="958.99"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Pintura esmalte sintético com duas de mão</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">0.49</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="64.55"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Pintura látex acrílico com duas de mão</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">0.3</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="39.52"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Projeto de encaminhamento de fibra óptica</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="790.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Recarga extintor portátil tipo CO2 de 02kg com teste hidrostático</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.27</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="167.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Recarga extintor portátil tipo CO2 de 04kg com teste hidrostático</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.87</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="246.34"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Recarga extintor portátil tipo CO2 de 06kg com teste hidrostático</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">2.25</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="296.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Regularização de estrada de acesso com máquina apropriada e compactação, com o fornecimento e espalhamento de cascalho</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">0.18</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="23.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Regularização de estrada de acesso com máquina apropriada e compactação, sem o fornecimento e espalhamento de cascalho</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">0.09</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="11.86"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.10.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Regularização e nivelamento de terreno com pequenos cortes e aterros </td>
+<td data-label="UNID">m²</td>
+<td data-label="PONTOS">12.475</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1643.33"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de conformidade baseado em cálculos teóricos </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.39</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="578.29"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de conformidade de radiação eletromagnética com base em medições resolução 303</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.28</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="827.26"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de Estação de Comutação acima de 60.001 terminais</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.77</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="496.62"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de Estação de Comutação até 1.000 terminais</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.63</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="82.99"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de Estação de Comutação de 1.001 a 5.000 terminais</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.26</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="165.98"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de Estação de Comutação de 10.001 a 30.000 terminais</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">2.51</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="330.64"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de Estação de Comutação de 30.001 a 60.000 terminais</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3.14</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="413.63"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de Estação de Comutação de 5.001 a 10.000 terminais</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1.88</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="247.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório de ocupação de torres e Estação</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="131.73"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório fotográfico de viabilidade de novo Rádio Microondas (visada) para até 3 coletores – Tipo 1 </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1580.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Relatório fotográfico de viabilidade de novo Rádio Microondas (visada) para até 3 coletores – Tipo 2</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">18</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2371.14"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.031</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Remanejamento de máquina de ar condicionado (ACJ) até 36.000 BTU, incluindo desinstalação, instalação e obras civis</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">20.86</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2747.89"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.030</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Remanejamento de máquina de ar condicionado (self) até 15TR, incluindo desinstalação, instalação e obras civis </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">47.56</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6265.08"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.028</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Remanejamento de máquina de ar condicionado (split) até 60.000 BTU, incluindo desinstalação, instalação e obras civis</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">25.71</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3386.78"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.029</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Remanejamento de máquina de ar condicionado (wall mounted) até 7,5TR, incluindo desinstalação, instalação e obras civis</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">39.64</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5221.78"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de acompanhamento técnico a eventos</td>
+<td data-label="UNID">Diaria</td>
+<td data-label="PONTOS">12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1580.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de instalação de fechadura bluetooth indoor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="790.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de instalação de fechadura bluetooth outdoor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="790.38"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 15 a 25KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">9.94</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1309.40"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 15 a 25KVA (com tanque, QTA e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">8.28</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1090.72"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 15 a 25KVA (com tanque, QTA e cabos) - mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">65</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8562.45"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 15 a 25KVA (com tanque, QTA e cabos) - semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">30.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3967.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 151 a 250KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">26.75</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3523.78"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 151 a 250KVA (com tanque, QTA e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">22.3</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2937.58"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 151 a 250KVA (com tanque, QTA e cabos) – mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">175</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="23052.75"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 151 a 250KVA (com tanque, QTA e cabos) – semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">81.09</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10681.99"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 251 a 500KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">43.64</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5748.70"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.026</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 251 a 500KVA (com tanque, QTA e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">36.37</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4791.02"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.028</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 251 a 500KVA (com tanque, QTA e cabos) – mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">205</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="27004.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 251 a 500KVA (com tanque, QTA e cabos) – semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="12514.35"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 26 a 50KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">15.14</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1994.39"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 26 a 50KVA (com tanque, QTA e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">12.61</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1661.12"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.016</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 26 a 50KVA (com tanque, QTA e cabos) – mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">99</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="13041.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.015</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 26 a 50KVA (com tanque, QTA e cabos) – semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">45.88</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6043.77"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.029</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 501 a 750KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">70.25</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="9254.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.030</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 501 a 750KVA (com tanque, QTA e cabos) - diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">58.54</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7711.47"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.032</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 501 a 750KVA (com tanque, QTA e cabos) - mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">330</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="43470.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.031</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 501 a 750KVA (com tanque, QTA e cabos) – semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">152.92</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="20144.15"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 51 a 150KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">20.64</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2718.91"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 51 a 150KVA (com tanque, QTA e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">17.2</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2265.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 51 a 150KVA (com tanque, QTA e cabos) – mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">135</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="17783.55"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 51 a 150KVA (com tanque, QTA e cabos) – semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">62.56</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8241.03"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 6 a 14KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">5.66</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="745.59"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 6 a 14KVA (com tanque e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">4.71</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="620.45"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 6 a 14KVA (com tanque e cabos) – mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">37</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4874.01"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 6 a 14KVA (com tanque e cabos) – semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">17.15</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2259.17"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.033</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 751 a 1000KVA (com tanque e cabos) - CRÍTICO (até 6hs)</td>
+<td data-label="UNID">solicitacao</td>
+<td data-label="PONTOS">91.53</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="12057.25"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.034</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 751 a 1000KVA (com tanque, QTA e cabos) – diária</td>
+<td data-label="UNID">diária</td>
+<td data-label="PONTOS">76.28</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10048.36"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.036</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 751 a 1000KVA (com tanque, QTA e cabos) - mensal</td>
+<td data-label="UNID">mensal</td>
+<td data-label="PONTOS">430</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="56643.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.035</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de locação de gerador móvel de 751 a 1000KVA (com tanque, QTA e cabos) - semanal</td>
+<td data-label="UNID">semanal</td>
+<td data-label="PONTOS">199.27</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="26249.84"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de reparo de fechadura bluetooth indoor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1580.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de reparo de fechadura bluetooth outdoor</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1580.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.043</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica parcial em Motor Gerador de 110 a 210KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">170.75</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="22492.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.045</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica parcial em Motor Gerador de 220 a 350KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">187.83</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="24742.85"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.039</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica parcial em Motor Gerador de 26 a 50KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">81.29</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="10708.33"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.047</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica parcial em Motor Gerador de 360 a 500KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">244.18</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="32165.83"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.041</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica parcial em Motor Gerador de 51 a 100KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">85.378</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="11246.84"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.044</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica total em Motor Gerador de 110 a 210KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">228.67</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="30122.70"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.046</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica total em Motor Gerador de 220 a 350KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">268.79</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="35407.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.040</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica total em Motor Gerador de 26 a 50KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">116.12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="15296.49"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.042</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica total em Motor Gerador de 51 a 100KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">154.83</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="20395.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.048</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retifica total em Motor Gerador de360 a 500KVA</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">328.38</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="43257.50"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.014</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retirada e transporte de material/equipamento desativado no site - Veículo acima de 6 toneladas</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.07</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="9.22"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retirada e transporte de material/equipamento desativado no site - Veículo até 1 tonelada</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.05</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6.59"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retirada e transporte de material/equipamento desativado no site - Veículo até 3 toneladas</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.013</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de retirada e transporte de material/equipamento desativado no site - Veículo até 6 toneladas</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.053</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de revisão em GMG portátil – Nível 1</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">13.15</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1732.25"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.054</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de revisão em GMG portátil – Nível 2</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">30.7</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4044.11"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.055</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço de revisão em GMG portátil – Nível 3</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">61.4</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8088.22"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviço temporário de Monitoração remota de Site (CFTV)</td>
+<td data-label="UNID">semana</td>
+<td data-label="PONTOS">10</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1317.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.02.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de capinagem com remoção do material e colocação em bota fora público</td>
+<td data-label="UNID">m2</td>
+<td data-label="PONTOS">0.05</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6.59"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="100"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de desinstalação de ERB móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">49.33</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6498.24"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de antena de RF</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">14.34</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1889.01"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de Banco de Baterias (Estacionária 2V de 1251 Ah até 2500 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.73</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="886.54"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de Banco de Baterias (Estacionária 2V de 251 Ah até 750 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.77</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="760.08"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de Banco de Baterias (Estacionária 2V de 751 Ah até 1250 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.37</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="839.12"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de Banco de Baterias (No Breaks até 250Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">17.23</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2269.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.011</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de Banco de Baterias (No Breaks de 251Ah até 750Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">30.44</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4009.86"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de Banco de Baterias Monobloco (12V até 250 Ah)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">4.7</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="619.13"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="1"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.077</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de FCC compacta (tipo plug-in)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">8</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1053.84"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de No-Break (UPS) ou Inversor (no-break até 50 KVA e Inversor  até 20 KVA)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">30.48</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4015.13"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de sistema retificador (SR) (até 180 A)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">12</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1580.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação de sistema retificador (SR) (até 600 A)</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">30.63</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4034.89"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.062</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação e configuração de conversor ETHERNET/E1</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">5.95</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="783.79"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação ERB móvel</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">60.58</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7980.20"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.061</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de instalação/desinstalação de jumper ETHERNET (cabo UTP)</td>
+<td data-label="UNID">m</td>
+<td data-label="PONTOS">0.18</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="23.71"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.010</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético convencional de 10TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">65.87</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="8677.06"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético convencional de 5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">41.64</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5485.24"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético convencional de 7,5TR </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">50.67</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6674.76"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético parafuso/magnético de 35 até 40 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">388.89</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="51228.48"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético parafuso/magnético de 41 até 60 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">421.99</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="55588.74"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético parafuso/magnético de 61 até 80 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">591.58</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="77928.83"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de recondicionamento de compressor semi hermético parafuso/magnético de 81 até 100 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">698.76</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="92047.65"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.008</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de remoção de abelhas, marimbondos e insetos em geral</td>
+<td data-label="UNID">atividade/site</td>
+<td data-label="PONTOS">19.82</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2610.89"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.009</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de remoção de aves de rapina e/ou ninhos</td>
+<td data-label="UNID">atividade/site</td>
+<td data-label="PONTOS">19.82</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="2610.89"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.000</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de revisão em compressor semi hermético parafuso/magnético (overhaul) de 35 até 40 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">249.48</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="32864.00"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de revisão em compressor semi hermético parafuso/magnético (overhaul) de 41 até 60 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">326.07</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="42953.20"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de revisão em compressor semi hermético parafuso/magnético (overhaul) de 61 até 80 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">364</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="47949.72"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços de revisão em compressor semi hermético parafuso/magnético (overhaul) de 81 até 100 TR</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">450.43</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="59335.14"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.08.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços Eventuais (Pontos pactuados) </td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">1</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="131.73"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="2.35"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.024</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Serviços Vistoria para Instalação de BTS e Equipamentos de Transmissão</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">10</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1317.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo EC1</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">24</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="3161.52"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo EC1-UHF</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">36</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4742.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.003</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo EC2</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">36</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="4742.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo EC2-UHF</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">48</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6323.04"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo PMP-e</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">48</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6323.04"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo PMP-i</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">6.6</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="869.42"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.001</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Survey tipo VS</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">10</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1317.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.006</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Taxa de mobilização de guindaste</td>
+<td data-label="UNID">unid</td>
+<td data-label="PONTOS">7.809999999999999</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1028.81"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.056</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Terminação de Cabo Óptico – Fusão grupo de 6 fibras</td>
+<td data-label="UNID">grupo</td>
+<td data-label="PONTOS">1.49</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="196.28"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.063</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Testes em porta ADSL</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">0.23</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="30.30"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.012</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte cabo de RF</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.033</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Antena Parabólica de 0,3 m a 1,2 m de diâmetro</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.034</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Antena Parabólica de 1,8 m a 3,4 m de diâmetro</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de antena RF</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.021</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias (Estacionária 2V de 1251 Ah até 2500 Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.07</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="9.22"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.019</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias (Estacionária 2V de 251 Ah até 750 Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.05</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6.59"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.020</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias (Estacionária 2V de 751 Ah até 1250 Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.017</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias (Monobloco até 110Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.008</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1.05"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.018</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias (Monobloco de 111Ah até 250Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.01</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1.32"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.022</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias para No Breaks (até 250 Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.05</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6.59"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.023</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Banco de Baterias para No Breaks (de 251Ah até 750 Ah)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.037</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Cabo de FI/Guia de onda</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.045</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Equipamento MUX/DWDM/Modem óptico</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.028</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Equipamento Rádio completo (por site)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.054</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Gabinetes/Bastidores/Armários </td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de No-Break (UPS) ou Inversor (no-break até 50 KVA e Inversor até 20 KVA)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.005</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Sistema Retificador (SR) (até 180 A)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.01</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1.32"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.01.004</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte de Sistema Retificador (SR) (até 600 A)</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.06.002</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte ERB GSM/WCDMA/LTE</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.050</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte para GMGE móvel até 150KVA</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.051</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte para GMGE móvel até 250KVA</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.06</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="7.90"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.052</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte para GMGE móvel até 500KVA</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.07</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="9.22"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.049</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte para GMGE móvel de 21 KVA até 50KVA</td>
+<td data-label="UNID">Km</td>
+<td data-label="PONTOS">0.05</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="6.59"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.03.027</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte para instalação e desinstalação de abafador de ruído ou máquinas de ar condicionado</td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.04.037</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Transporte para locação de GMG </td>
+<td data-label="UNID">km</td>
+<td data-label="PONTOS">0.04</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="5.27"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.09.007</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Vistoria  com apresentação de relatorio fotográfico (levantamento de custos de desmobilização,  recomposição do imóvel e acompanhamento de entrega das chaves)</td>
+<td data-label="UNID">unid</td>
+<td data-label="PONTOS">9.38</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="1235.63"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr><tr>
+<td data-label="CÓDIGO">109.11.025</td>
+<td data-label="DENOMINAÇÃO DA UNIDADE">Vistoria para levantamento de informações para encaminhamento de fibra óptica</td>
+<td data-label="UNID">unidade</td>
+<td data-label="PONTOS">3</td>
+<td data-label="VALOR UNITÁRIO"><input class="vu" type="number" step="0.01" value="395.19"></td>
+<td data-label="QTD"><input class="qtd" type="number" value="0"></td>
+<td data-label="VALOR TOTAL ITEM" class="total"></td>
+</tr>
+</tbody>
+<tfoot><tr><td colspan="6">TOTAL GERAL</td><td id="rodape"></td></tr></tfoot>
+</table></div>
+<script>
+function moeda(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function atualizar(){
+let total=0;
+document.querySelectorAll('#tbl tbody tr').forEach(tr=>{
+const vu=parseFloat(tr.querySelector('.vu').value)||0;
+const q=parseFloat(tr.querySelector('.qtd').value)||0;
+const t=vu*q;
+tr.querySelector('.total').innerText=moeda(t);
+if(tr.style.display!=='none') total+=t;
+});
+document.getElementById('rodape').innerText=moeda(total);
+document.getElementById('totalgeral').innerText=moeda(total);
+document.getElementById('itens').innerText=document.querySelectorAll('#tbl tbody tr').length;
+document.getElementById('filtrados').innerText=[...document.querySelectorAll('#tbl tbody tr')].filter(r=>r.style.display!=='none').length;
+}
+document.addEventListener('input',atualizar);
+document.getElementById('busca').addEventListener('keyup',function(){
+const txt=this.value.toLowerCase();
+document.querySelectorAll('#tbl tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(txt)?'':'none');
+atualizar();
+});
+function exportarCSV(){
+let csv=[];
+document.querySelectorAll('#tbl tr').forEach(r=>csv.push([...r.children].map(c=>'"'+c.innerText.replace(/"/g,'""')+'"').join(',')));
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));
+a.download='LPU_Ability.csv';
+a.click();
+}
+atualizar();
+</script></body></html>
